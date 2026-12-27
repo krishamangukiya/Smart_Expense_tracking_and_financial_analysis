@@ -1,0 +1,36 @@
+# Environment variables and secrets (NEVER commit passwords or keys)
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# Python virtual environment and cache files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Uploaded receipt files (private/runtime files)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Datasets (keep out of Git unless licence and repo size permit)
+data/enterprise_claims/raw/*
+!data/enterprise_claims/raw/.gitkeep
+data/enterprise_claims/processed/*
+!data/enterprise_claims/processed/.gitkeep
+ml/dataset/*
+!ml/dataset/.gitkeep
+
+# Optional: uncomment if your trained ML model file becomes too large for Git
+# ml/models/*.joblib
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
