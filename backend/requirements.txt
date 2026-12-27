@@ -1,0 +1,31 @@
+# --- Web framework & ASGI server ---
+fastapi
+uvicorn[standard]
+
+# --- Database (PostgreSQL + SQLAlchemy ORM) ---
+sqlalchemy
+psycopg2-binary
+
+# --- Configuration & validation ---
+python-dotenv
+pydantic-settings
+email-validator
+
+# --- Authentication & file uploads (used in Phase 3 & Phase 5) ---
+bcrypt
+PyJWT
+python-multipart
+
+# --- Data processing & Machine Learning ---
+pandas
+numpy
+scikit-learn
+joblib
+
+# --- Report exports (used in Phase 8) ---
+reportlab
+openpyxl
+
+# --- Testing ---
+pytest
+httpx
