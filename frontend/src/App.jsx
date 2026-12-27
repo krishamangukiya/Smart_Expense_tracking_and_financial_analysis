@@ -1,28 +1,63 @@
-import { useEffect, useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import ProtectedRoute from "./components/ProtectedRoute";
+import {
+  AuthProvider,
+  getHomePathForRole,
+  useAuth,
+} from "./context/AuthContext";
+import AdminHome from "./pages/admin/AdminHome";
+import LoginPage from "./pages/auth/LoginPage";
+import EmployeeHome from "./pages/employee/EmployeeHome";
+import ManagerHome from "./pages/manager/ManagerHome";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
-
-function App() {
-  const [apiStatus, setApiStatus] = useState("checking");
-
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/health`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then((data) => setApiStatus(`Connected (${data.status} — phase: ${data.phase})`))
-      .catch(() => setApiStatus("Backend not running yet (start FastAPI on port 8000 to verify)"));
-  }, []);
-
-  return (
-    <main className="page">
-      <section className="card">
-        <h1>Smart Expense Tracking and Financial Analysis System</h1>
-        <p className="subtitle">Phase 1 setup skeleton — React.js + Vite frontend</p>
-        <div className="status-box">
-          <strong>Backend API status:</strong> {apiStatus}
-        </div>
-      </section>
-    </main>
-  );
+function RootRedirect() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="center-screen">
+        <p className="muted-text">Loading…</p>
+      </div>
+    );
+  }
+  return <Navigate to={user ? getHomePathForRole(user.role) : "/login"} replace />;
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<RootRedirect />} />
+          <Route path="/login" element={<LoginPage />} />
+
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute allowedRoles={["admin"]}>
+                <AdminHome />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/manager"
+            element={
+              <ProtectedRoute allowedRoles={["manager"]}>
+                <ManagerHome />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/employee"
+            element={
+              <ProtectedRoute allowedRoles={["employee"]}>
+                <EmployeeHome />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="*" element={<RootRedirect />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
